@@ -1,8 +1,8 @@
 import { Link } from "react-router-dom";
 import { normalizeString } from "../../../functions/normalizeString.js";
 
-export function Category({ category, count, imgName }) {
-  const imgURL = import.meta.env.VITE_BACKEND_API_URL + "/public/category/" + imgName;
+export function Category({ category, count, imgId }) {
+  const imgURL = import.meta.env.VITE_IMAGES_STORAGE + "/categories/" + imgId + ".png";
 
   return (
     <Link

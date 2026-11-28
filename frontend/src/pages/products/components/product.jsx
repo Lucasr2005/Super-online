@@ -12,7 +12,7 @@ export function Product({ id, img_name, name, price }) {
   const cartProduct = useSelector((state) => {
     return state.cart.find((product) => product.id === id);
   });
-  const IMG_URL = import.meta.env.VITE_BACKEND_API_URL + "/public/products/" + img_name;
+  const IMG_URL = import.meta.env.VITE_IMAGES_STORAGE + "/products/" + id + ".webp";
 
   const dispatch = useDispatch();
   return (

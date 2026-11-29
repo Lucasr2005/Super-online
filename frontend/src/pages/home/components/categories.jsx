@@ -12,7 +12,6 @@ export function Categories() {
     }
     return acc;
   }, {});
-
   return (
     <section className="py-8 px-4 ">
       <h2 className="text-2xl font-semibold mb-6 text-center ">Explora por categoría</h2>
@@ -23,7 +22,7 @@ export function Categories() {
               key={category.id}
               category={category.name}
               count={categoryCounts[category.name]}
-              imgName={category.img_name}
+              id={category.id}
             />
           ))}
         </div>

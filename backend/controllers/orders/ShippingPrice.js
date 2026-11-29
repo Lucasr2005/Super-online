@@ -3,7 +3,7 @@ import axios from "axios";
 
 const getCoordinatesFromAddress = async (address) => {
     const searchAddress = `${address.street} ${address.houseNumber}, ${address.city}, ${address.state}, ${address.country}`;
-    const nominatimUrl = `https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(searchAddress)}&format=geojson`;
+    const nominatimUrl = process.env.NOMINATIM_URL + "" + encodeURIComponent(searchAddress) + "&format=geojson"
     const geoResponse = await axios.get(nominatimUrl, {
         headers: {
             // Es importante proveer un User-Agent válido con un email de contacto real según la poiltica de Nominatim.
@@ -17,7 +17,7 @@ const getCoordinatesFromAddress = async (address) => {
 }
 
 const getDistanceInMeters = async (STORE_COORDINATES, destinationCoordinates) => {
-    const openRoutesUrl = `https://api.openrouteservice.org/v2/directions/driving-car?api_key=${process.env.OPENROUTES_APY_KEY}&start=${STORE_COORDINATES.join(',')}&end=${destinationCoordinates.join(',')}`;
+    const openRoutesUrl = process.env.OPENROUTES_URL + "" + process.env.OPENROUTES_APY_KEY + "&start=" + STORE_COORDINATES.join(',') + "&end=" + destinationCoordinates.join(',')
     const routeResponse = await axios.get(openRoutesUrl);
     if (!routeResponse.data.features || routeResponse.data.features.length === 0) {
         return null;

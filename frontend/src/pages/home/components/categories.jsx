@@ -22,7 +22,7 @@ export function Categories() {
               key={category.id}
               category={category.name}
               count={categoryCounts[category.name]}
-              imgId={category.id}
+              id={category.id}
             />
           ))}
         </div>

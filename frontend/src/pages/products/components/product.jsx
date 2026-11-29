@@ -8,7 +8,7 @@ const addProduct = (id, dispatch) => {
   }
 };
 
-export function Product({ id, img_name, name, price }) {
+export function Product({ id, name, price }) {
   const cartProduct = useSelector((state) => {
     return state.cart.find((product) => product.id === id);
   });

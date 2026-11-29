@@ -8,7 +8,7 @@ export function Product({ id, img_name, name, price, quantity }) {
   const removeProduct = (id) => {
     setDisplayRemove(true);
   };
-  const IMG_URL = import.meta.env.VITE_BACKEND_API_URL + "/public/products/" + img_name;
+  const IMG_URL = import.meta.env.VITE_IMAGES_STORAGE + "/products/" + id + ".webp";
 
   return (
     <>

@@ -1,21 +1,31 @@
 import { MercadoPagoConfig, Preference } from 'mercadopago';
 import pool from "../../../database/db.connection.js";
+import { getDiscountDetails } from '../price.js';
 
 const setItems = (products, cart, shippingPrice) => {
-    const items = products.map(item => ({
-        title: item.name,
-        quantity: cart.get(item.id),
-        unit_price: Number(item.price),
-        currency_id: "ARS"
-    }))
+    const items = products.map((item) => {
+        const { discountedPrice } = getDiscountDetails(
+            item.price,
+            item.discount_percentage,
+        );
+
+        return {
+            title: item.name,
+            quantity: cart.get(item.id),
+            unit_price: Number(discountedPrice),
+            currency_id: "ARS",
+        };
+    });
+
     items.push({
         title: "Envio",
         quantity: 1,
         unit_price: Number(shippingPrice),
-        currency_id: "ARS"
-    })
-    return items
-}
+        currency_id: "ARS",
+    });
+
+    return items;
+};
 
 export async function createMPOrder(req, res) {
     const { cart, shippingPrice, orderId } = req.body;

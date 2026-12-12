@@ -2,12 +2,12 @@ import pool from "../../database/db.connection.js"
 import { cache } from "../../cache.js"
 
 export async function createProduct(req, res) {
-    const { name, category_id, brand, price, stock, img_name, sub_category } = req.body
-    if (!name || !category_id || !brand || !price || !stock || !img_name || !sub_category) {
+    const { name, category_id, brand, price, stock, sub_category, discount_percentage } = req.body
+    if (!name || !category_id || !brand || !price || !stock || !sub_category || !discount_percentage) {
         return res.status(400).json({ message: "Datos inclompletos" })
     }
     try {
-        const result = await pool.query("INSERT INTO products (name, category_id, brand, price, stock, img_name, sub_category) VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING *", [name, category_id, brand, price, stock, img_name, sub_category])
+        const result = await pool.query("INSERT INTO products (name, category_id, brand, price, stock, sub_category) VALUES ($1, $2, $3, $4, $5, $6, $7, $8) RETURNING *", [name, category_id, brand, price, stock, sub_category, discount_percentage])
         if (result.rows.length === 0) {
             return res.status(400).json({ message: "No se ha podido ingresar el producto" })
         }

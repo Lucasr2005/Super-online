@@ -6,7 +6,7 @@ export function FeaturedProducts() {
   const products = useSelector((state) => state.products);
 
   const featuredProducts = useMemo(() => {
-    return products.filter((p) => p.is_featured);
+    return products.filter((p) => p.is_featured).slice(0, 10);
   });
 
   return (

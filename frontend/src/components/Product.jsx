@@ -20,7 +20,7 @@ export function Product({ id, name, price, discount_percentage = 0 }) {
     <>
       <div
         key={id}
-        className=" bg-[#FFFFFF] p-3 rounded-md flex flex-col items-center  shadow-[0px_4px_8px_0px_rgba(0,_0,_0,_0.1)] min-h-[340px] max-h-[340px] max-w-[220px]
+        className=" bg-[#FFFFFF] p-3 rounded-md flex flex-col items-center  shadow-[0px_4px_8px_0px_rgba(0,_0,_0,_0.1)] w-[220px] min-h-[340px] max-h-[340px] max-w-[220px]
          "
       >
         <img

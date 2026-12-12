@@ -19,6 +19,7 @@ export function Products() {
                 name={product.name}
                 price={product.price}
                 quantity={p.quantity}
+                discount_percentage={product.discount_percentage}
               />
             )
           );

@@ -6,7 +6,10 @@ export function OnSaleProducts() {
   const products = useSelector((state) => state.products);
 
   const onSaleProducts = useMemo(() => {
-    return products.filter((p) => p.discount_percentage > 0 && !p.is_featured).slice(0, 10);
+    return products
+      .filter((p) => p.discount_percentage > 0 && !p.is_featured)
+      .sort((a, b) => b.discount_percentage - a.discount_percentage)
+      .slice(0, 10);
   }, [products]);
 
   return (

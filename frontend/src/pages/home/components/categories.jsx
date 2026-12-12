@@ -13,10 +13,10 @@ export function Categories() {
     return acc;
   }, {});
   return (
-    <section className="py-8 px-4 ">
+    <section className="py-8 md:mx-auto md:max-w-2/3">
       <h2 className="text-2xl font-semibold mb-6 text-center ">Explora por categoría</h2>
       {categories.length > 0 ? (
-        <div className="grid grid-cols-3 gap-5 place-items-center w-fit mx-auto md:flex md:flex-wrap md:gap-10">
+        <div className="flex ml-5 md:ml-0 md:justify-center gap-x-5 py-4 overflow-x-auto *:shrink-0">
           {categories.map((category) => (
             <Category
               key={category.id}

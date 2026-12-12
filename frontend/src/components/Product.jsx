@@ -1,6 +1,6 @@
 import { useDispatch, useSelector } from "react-redux";
-import { DisplayQuantity } from "../../../components/displayQuantity.jsx";
-import { ProductPrice } from "../../../components/ProductPrice.jsx";
+import { DisplayQuantity } from "./displayQuantity.jsx";
+import { ProductPrice } from "./ProductPrice.jsx";
 import toast from "react-hot-toast";
 const addProduct = (id, dispatch) => {
   if (id) {

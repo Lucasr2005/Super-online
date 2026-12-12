@@ -1,4 +1,4 @@
-import { Product } from "../components/product.jsx";
+import { Product } from "../components/Product.jsx";
 export function displayProducts(products) {
   if (!products || products.length === 0) {
     return <p>No se han encontrado productos</p>;

@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import { useParams } from "react-router-dom";
-import { displayProducts } from "./functions/display.products.jsx";
+import { displayProducts } from "../../functions/display.products.jsx";
 import { normalizeString } from "../../functions/normalizeString.js";
 import { FiltersMenu } from "./components/FiltersMenu.jsx";
 import { HeaderButtons } from "./components/HeaderButtons.jsx";

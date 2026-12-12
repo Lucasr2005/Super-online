@@ -9,6 +9,7 @@ export function displayProducts(products) {
       id={product.id}
       name={product.name}
       price={product.price}
+      discount_percentage={product.discount_percentage}
     />
   ));
 }

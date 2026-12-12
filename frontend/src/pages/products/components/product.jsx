@@ -1,5 +1,6 @@
 import { useDispatch, useSelector } from "react-redux";
 import { DisplayQuantity } from "../../../components/displayQuantity.jsx";
+import { ProductPrice } from "../../../components/ProductPrice.jsx";
 import toast from "react-hot-toast";
 const addProduct = (id, dispatch) => {
   if (id) {
@@ -8,7 +9,7 @@ const addProduct = (id, dispatch) => {
   }
 };
 
-export function Product({ id, name, price }) {
+export function Product({ id, name, price, discount_percentage = 0 }) {
   const cartProduct = useSelector((state) => {
     return state.cart.find((product) => product.id === id);
   });
@@ -25,12 +26,17 @@ export function Product({ id, name, price }) {
         <img
           src={IMG_URL}
           alt=""
-          className="w-40 mb-5 rounded-md aspect-square "
+          className="w-40 mb-3 rounded-md aspect-square "
         />
-        <h2 className="w-full text-balance font-semibold opacity-75 line-clamp-2 mb-1">{name}</h2>
-        <p className="w-full">${price}</p>
+        <h2 className="w-full text-balance font-semibold opacity-75 line-clamp-2 leading-snug mb-1">
+          {name}
+        </h2>
+        <ProductPrice
+          price={price}
+          discount_percentage={discount_percentage}
+        />
         {cartProduct ? (
-          <div className="mt-auto w-full flex justify-center flex-1">
+          <div className="mt-auto w-full flex justify-center items-center flex-1">
             <DisplayQuantity
               quantity={cartProduct.quantity}
               id={id}
@@ -39,7 +45,7 @@ export function Product({ id, name, price }) {
         ) : (
           <div className="mt-auto w-full">
             <button
-              className="bg-[#007BFF] text-white p-2 my-3 w-full text-sm rounded-sm cursor-pointer"
+              className="bg-[#007BFF] text-white p-2 my-1.5 w-full text-sm rounded-sm cursor-pointer"
               onClick={() => addProduct(id, dispatch)}
             >
               Agregar al carrito

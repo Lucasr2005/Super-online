@@ -28,6 +28,7 @@ function Cart() {
                     img_name={product.img_name}
                     name={product.name}
                     price={product.price}
+                    discount_percentage={product.discount_percentage}
                     quantity={p.quantity}
                   />
                 )

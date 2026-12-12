@@ -1,5 +1,5 @@
 import { useSelector } from "react-redux";
-
+import { formatPrice, getDiscountDetails } from "../functions/price.js";
 export function Summary() {
   const cart = useSelector((state) => state.cart);
   const products = useSelector((state) => state.products);
@@ -7,7 +7,11 @@ export function Summary() {
   const subtotal = cart.reduce((total, cartItem) => {
     const product = products.find((p) => p.id === cartItem.id);
     if (!product) return total;
-    return total + product.price * cartItem.quantity;
+    const { numericPrice, discount, hasDiscount, discountedPrice } = getDiscountDetails(
+      product.price,
+      product.discount_percentage,
+    );
+    return total + formatPrice(discountedPrice) * cartItem.quantity;
   }, 0);
   const { shippingPrice } = useSelector((state) => state.delivery);
 

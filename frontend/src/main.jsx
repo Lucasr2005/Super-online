@@ -23,9 +23,7 @@ const reducers = combineReducers({
 const store = createStore(reducers);
 
 createRoot(document.getElementById("root")).render(
-  <StrictMode>
-    <Provider store={store}>
-      <WebRoutes />
-    </Provider>
-  </StrictMode>,
+  <Provider store={store}>
+    <WebRoutes />
+  </Provider>,
 );

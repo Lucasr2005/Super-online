@@ -1,6 +1,6 @@
 import jwt from "jsonwebtoken";
 import pool from "../../database/db.connection.js";
-
+import { getDiscountDetails } from "./price.js";
 function validateOrderPayload({ cart, shippingPrice, address }) {
   if (!cart || !Array.isArray(cart) || cart.length === 0 || !shippingPrice) {
     return { error: true, message: "El carrito está vacío o no es válido.", status: 400 };
@@ -79,9 +79,13 @@ async function addProductsToDbOrder(orderId, cart) {
 
   const orderItemsPromises = cart.map((item) => {
     const product = productMap.get(item.id);
+    const { numericPrice, discount, hasDiscount, discountedPrice } = getDiscountDetails(
+      product.price,
+      product.discount_percentage,
+    );
     return pool.query(
       "INSERT INTO order_products (order_id, product_id, quantity, unit_price) VALUES ($1, $2, $3, $4)",
-      [orderId, product.id, item.quantity, product.price],
+      [orderId, product.id, item.quantity, discountedPrice],
     );
   });
 

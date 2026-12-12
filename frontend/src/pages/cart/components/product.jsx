@@ -1,8 +1,9 @@
 import { DisplayQuantity } from "../../../components/displayQuantity";
 import { useState } from "react";
 import { RemoveCartItem } from "../../../components/removeCartItem.jsx";
+import { ProductPrice } from "../../../components/ProductPrice.jsx";
 
-export function Product({ id, img_name, name, price, quantity }) {
+export function Product({ id, img_name, name, price, discount_percentage = 0, quantity }) {
   const [displayRemove, setDisplayRemove] = useState(false);
 
   const removeProduct = (id) => {
@@ -34,7 +35,10 @@ export function Product({ id, img_name, name, price, quantity }) {
               {name}
             </h2>
             <div className="mt-auto w-full">
-              <p className="w-full">${price}</p>
+              <ProductPrice
+                price={price}
+                discount_percentage={discount_percentage}
+              />
               <DisplayQuantity
                 quantity={quantity}
                 id={id}

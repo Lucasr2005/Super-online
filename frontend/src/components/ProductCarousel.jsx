@@ -28,8 +28,8 @@ export function ProductCarousel({ title, products }) {
   };
 
   return (
-    <section className="py-8 md:mx-auto md:max-w-3/4">
-      <h2 className="text-2xl font-semibold mb-6 text-center">{title}</h2>
+    <section className="md:mx-auto md:max-w-3/4 md:w-3/4">
+      <h2 className="text-2xl font-semibold mb-3 text-center md:text-left">{title}</h2>
       <div className="relative">
         {canScrollLeft && (
           <button

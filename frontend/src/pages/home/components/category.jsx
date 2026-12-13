@@ -7,17 +7,19 @@ export function Category({ category, count, id }) {
   return (
     <Link
       to={`/productos/${normalizeString(category)}`}
-      className="group bg-card rounded-xl border border-border hover:border-primary hover:shadow-lg transition-all duration-300 flex flex-col items-center justify-center text-center aspect-square w-[100px] min-w-[100px] gap-1"
+      className="group bg-card rounded-xl border border-border hover:border-primary hover:shadow-lg transition-all duration-300 flex items-center justify-center text-center  w-40 h-14 gap-1"
     >
       <img
         className="w-9 h-9 text-primary transition-transform duration-300 group-hover:scale-110  "
         src={imgURL}
         alt=""
       />
-      <h3 className="font-semibold text-foreground text-sm leading-tight">{category}</h3>
-      <p className="text-xs text-muted-foreground mt-1">
-        {count} {count === 1 ? "producto" : "productos"}
-      </p>
+      <div>
+        <h3 className="font-semibold text-sm text-left">{category}</h3>
+        <p className="text-xs text-left">
+          {count} {count === 1 ? "producto" : "productos"}
+        </p>
+      </div>
     </Link>
   );
 }

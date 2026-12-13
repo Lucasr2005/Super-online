@@ -1,22 +1,30 @@
 import { useState } from "react";
+import { MapPin } from "lucide-react";
 import { ShippingAddressForm } from "./ShippingAddressForm";
 import { useSelector } from "react-redux";
+
 export function ShippingAddress() {
   const [isFormVisible, setIsFormVisible] = useState(false);
   const { address, isAddressSet } = useSelector((state) => state.delivery);
+
   return (
     <>
-      <section className="mx-5 flex-col my-5 bg-[#FFFFFF] rounded-md shadow-[0px_4px_8px_0px_rgba(0,_0,_0,_0.1)] px-5 gap-5 py-4 lg:w-[400px] lg:my-0 lg:bg-transparent lg:shadow-none lg:px-0">
-        <h2 className="text-xl font-semibold">Dirección de envío</h2>
+      <section className="p-5">
+        <h2 className="text-base font-semibold text-gray-900 flex items-center gap-2 mb-3">
+          <MapPin size={18} className="text-gray-500" />
+          <span>Dirección de envío</span>
+        </h2>
+
         {isAddressSet ? (
-          <div className="mt-2 text-gray-700">
-            <p>
+          <div className="bg-gray-50 rounded-xl p-3 text-sm text-gray-700 space-y-0.5">
+            <p className="font-medium text-gray-900">
               {address.street}, {address.houseNumber}
             </p>
             {address.apartment && <p>Departamento {address.apartment}</p>}
-            <p>{address.city}</p>
+            <p className="text-gray-500">{address.city}</p>
             <button
-              className="text-blue-600 hover:underline mt-2 font-semibold cursor-pointer"
+              type="button"
+              className="text-blue-600 hover:underline mt-2 inline-block text-sm font-medium cursor-pointer"
               onClick={() => setIsFormVisible(true)}
             >
               Editar dirección
@@ -24,10 +32,11 @@ export function ShippingAddress() {
           </div>
         ) : (
           <button
-            className="bg-black opacity-85  text-white py-2 px-4 rounded-lg w-fit mt-5 cursor-pointer "
+            type="button"
+            className="w-full bg-gray-900 hover:bg-gray-800 text-white py-2.5 px-4 rounded-xl text-sm font-medium cursor-pointer transition-colors"
             onClick={() => setIsFormVisible(true)}
           >
-            Agregar dirección
+            Agregar dirección
           </button>
         )}
       </section>

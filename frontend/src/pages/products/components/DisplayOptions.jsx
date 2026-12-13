@@ -1,40 +1,44 @@
 import { useSelector } from "react-redux";
 
 export function DisplayOptions({ options, setOption, name }) {
-  if (!options) {
-    return <p>No sea han encontrado opciones</p>;
+  const subCategory = useSelector((state) => state.filters.subCategory);
+  const brand = useSelector((state) => state.filters.brand);
+
+  if (!options || options.length === 0) {
+    return <p className="text-sm text-gray-500">No se han encontrado opciones</p>;
   }
+
   const handleChange = (e) => {
     setOption(e.target.value);
   };
-  const subCategory = useSelector((state) => state.filters.subCategory);
-  const brand = useSelector((state) => state.filters.brand);
+
   return (
-    <>
+    <div className="flex flex-wrap gap-2">
       {options.map((option) => {
+        const isChecked = subCategory.includes(option) || brand.includes(option);
         return (
-          <div
-            className="flex gap-x-2 "
+          <label
             key={option}
+            htmlFor={`${name}-${option}`}
+            className={`inline-flex items-center gap-2 px-3 py-2 rounded-xl border text-sm font-medium cursor-pointer transition-colors ${
+              isChecked
+                ? "border-blue-600 bg-blue-50/70 text-gray-900"
+                : "border-gray-200 bg-white text-gray-800 hover:border-gray-300"
+            }`}
           >
             <input
-              className="ml-4 w-5 cursor-pointer"
+              className="w-4 h-4 accent-blue-600 cursor-pointer"
               type="checkbox"
               name={name}
               id={`${name}-${option}`}
               value={option}
               onChange={handleChange}
-              checked={subCategory.includes(option) || brand.includes(option)}
+              checked={isChecked}
             />
-            <label
-              className="py-2 max-w-full w-full text-left text-md cursor-pointer"
-              htmlFor={`${name}-${option}`}
-            >
-              {option}
-            </label>
-          </div>
+            <span>{option}</span>
+          </label>
         );
       })}
-    </>
+    </div>
   );
 }

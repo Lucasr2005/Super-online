@@ -38,6 +38,9 @@ export const filtersReducer = (state = initialState, action) => {
         case "@filters/setOrderBy":
             return { ...state, orderBy: action.payload };
 
+        case "@filters/clearFilters":
+            return { ...state, subCategory: [], brand: [], orderBy: "" };
+
         default:
             return state;
     }

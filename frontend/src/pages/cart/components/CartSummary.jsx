@@ -11,6 +11,7 @@ export function CartSummary() {
   const { address, isAddressSet, shippingPrice } = useSelector((state) => state.delivery);
   const cart = useSelector((state) => state.cart);
   const dispatch = useDispatch();
+
   const handleGetShippingCost = async () => {
     setIsLoading(true);
     try {
@@ -22,6 +23,7 @@ export function CartSummary() {
       setIsLoading(false);
     }
   };
+
   const navigate = useNavigate();
   const handleCreateOrder = async () => {
     try {
@@ -33,13 +35,14 @@ export function CartSummary() {
   };
 
   return (
-    <section className="mx-5 flex-col bg-[#FFFFFF] rounded-md shadow-[0px_4px_8px_0px_rgba(0,_0,_0,_0.1)] p-3 gap-5 py-4 mb-20 lg:bg-transparent lg:shadow-none lg:my-0  lg:px-0">
-      <h2 className="text-xl font-semibold mb-2">Resumen de compra</h2>
+    <section className="p-5">
+      <h2 className="text-base font-semibold text-gray-900 mb-3">Resumen de compra</h2>
       <Summary />
 
       {isAddressSet && shippingPrice == 0 && (
         <button
-          className="bg-black py-2 opacity-85 text-white w-full rounded-lg mt-3 disabled:opacity-50 cursor-pointer"
+          type="button"
+          className="bg-gray-900 hover:bg-gray-800 py-2.5 text-white w-full rounded-xl mt-4 text-sm font-semibold disabled:opacity-50 cursor-pointer transition-colors"
           onClick={handleGetShippingCost}
           disabled={isLoading}
         >
@@ -48,8 +51,9 @@ export function CartSummary() {
       )}
       {isAddressSet && shippingPrice > 0 && (
         <button
+          type="button"
           onClick={handleCreateOrder}
-          className="bg-blue-600 text-white flex flex-1 items-center justify-center py-2 opacity-85 w-full rounded-lg mt-3 disabled:opacity-50 cursor-pointer"
+          className="bg-blue-600 hover:bg-blue-700 text-white flex items-center justify-center py-2.5 w-full rounded-xl mt-4 text-sm font-semibold disabled:opacity-50 cursor-pointer transition-colors"
         >
           Confirmar orden
         </button>

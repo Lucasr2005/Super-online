@@ -10,38 +10,43 @@ function Cart() {
 
   if (!cart || cart.length === 0 || !products) return <CartEmpty />;
 
-  return (
-    <>
-      <div className="mt-5 lg:mt-10 lg:flex lg:w-4/5 lg:mx-auto lg:gap-10 lg:justify-center">
-        <section className="mx-5 flex flex-col gap-5 lg:min-w-lg lg:max-w-lg lg:mx-0">
-          <h2 className="text-2xl font-semibold ">Mis productos</h2>
+  const totalItems = cart.reduce((acc, item) => acc + item.quantity, 0);
 
-          {cart &&
-            products &&
-            cart.map((p) => {
-              const product = products.find((product) => product.id === p.id);
-              return (
-                product && (
-                  <Product
-                    key={p.id}
-                    id={p.id}
-                    img_name={product.img_name}
-                    name={product.name}
-                    price={product.price}
-                    discount_percentage={product.discount_percentage}
-                    quantity={p.quantity}
-                  />
-                )
-              );
-            })}
-        </section>
-        <div className="lg:mt-12 lg:bg-[#FFFFFF] lg:rounded-md lg:shadow-[0px_4px_8px_0px_rgba(0,_0,_0,_0.1)] lg:h-fit">
-          <ShippingAddress />
-          <hr className="mx-5 hidden lg:flex" />
-          <CartSummary />
-        </div>
+  return (
+    <section className="max-w-6xl mx-auto px-4 md:px-6 py-6 md:py-10">
+      <div className="flex items-baseline justify-between mb-6">
+        <h1 className="text-2xl md:text-3xl font-bold text-gray-900">Mi carrito</h1>
+        <span className="text-sm text-gray-500">
+          {totalItems} {totalItems === 1 ? "producto" : "productos"}
+        </span>
       </div>
-    </>
+
+      <div className="flex flex-col gap-6 lg:grid lg:grid-cols-12 lg:gap-8 lg:items-start">
+        <div className="flex flex-col gap-3.5 lg:col-span-7 xl:col-span-8">
+          {cart.map((p) => {
+            const product = products.find((item) => item.id === p.id);
+            return (
+              product && (
+                <Product
+                  key={p.id}
+                  id={p.id}
+                  img_name={product.img_name}
+                  name={product.name}
+                  price={product.price}
+                  discount_percentage={product.discount_percentage}
+                  quantity={p.quantity}
+                />
+              )
+            );
+          })}
+        </div>
+
+        <aside className="bg-white rounded-2xl shadow-sm border border-gray-100 divide-y divide-gray-100 lg:col-span-5 xl:col-span-4 lg:sticky lg:top-6">
+          <ShippingAddress />
+          <CartSummary />
+        </aside>
+      </div>
+    </section>
   );
 }
 

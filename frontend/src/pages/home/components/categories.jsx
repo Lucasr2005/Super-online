@@ -39,8 +39,10 @@ export function Categories() {
   };
 
   return (
-    <section className="py-8 md:mx-auto md:max-w-2/3">
-      <h2 className="text-2xl font-semibold mb-6 text-center">Explora por categoría</h2>
+    <section className="md:mx-auto md:max-w-3/4 md:w-3/4">
+      <h2 className="text-2xl font-semibold mb-3 text-center md:text-left">
+        Explora por categoría
+      </h2>
       {categories.length > 0 ? (
         <div className="relative">
           {canScrollLeft && (
@@ -56,7 +58,7 @@ export function Categories() {
           <div
             ref={scrollRef}
             onScroll={updateScrollButtons}
-            className="flex ml-5 md:ml-0 lg:justify-center gap-x-5 py-4 overflow-x-auto scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden *:shrink-0 "
+            className="flex ml-5 md:ml-0 gap-x-5 py-4 overflow-x-auto scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden *:shrink-0 "
           >
             {categories.map((category) => (
               <Category

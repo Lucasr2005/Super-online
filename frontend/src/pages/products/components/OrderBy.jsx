@@ -72,7 +72,7 @@ export function OrderBy() {
         </button>
 
         {isOpen && (
-          <ul className="mt-1.5 w-full bg-white border border-gray-200 rounded-xl shadow-md overflow-hidden z-20">
+          <ul className="absolute left-0 top-full mt-1.5 w-full bg-white border border-gray-200 rounded-xl shadow-lg overflow-hidden z-20">
             {ORDER_OPTIONS.map((option) => {
               const Icon = option.icon;
               const isSelected = orderBy === option.value;

@@ -1,32 +1,48 @@
+import { Calendar, MapPin, ChevronRight } from "lucide-react";
 import { STATE_COLORS, OrderStateTag } from "./orderStateTag.jsx";
 
 export function Order({ order, setSelectedOrder }) {
   const formattedDate = new Intl.DateTimeFormat("es-ES", {
     year: "numeric",
-    month: "long",
+    month: "short",
     day: "numeric",
     hour: "numeric",
     minute: "numeric",
   }).format(new Date(order.created_at));
 
-  const stateColor = STATE_COLORS[order.state.toLowerCase()];
+  const stateColor = STATE_COLORS[order.state?.toLowerCase()] || "#CBD5E1";
 
   return (
     <article
-      className="bg-[#FFFFFF] rounded-md flex flex-col items-start shadow-[0px_4px_8px_0px_rgba(0,_0,_0,_0.1)] mx-5 my-3 p-3 gap-4 border-l-8"
-      style={{ borderColor: stateColor }}
+      className="bg-white rounded-xl p-5 shadow-sm border border-gray-100 border-l-4 flex flex-col justify-between gap-4 hover:shadow-md transition-shadow"
+      style={{ borderLeftColor: stateColor }}
     >
-      <OrderStateTag state={order.state} />
-      <div>
-        <h1 className="font-semibold">Pedido #{order.id.slice(0, 8)}</h1>
-        <p className="text-sm opacity-75">{formattedDate}</p>
+      <div className="flex items-start justify-between gap-3">
+        <div>
+          <h2 className="font-semibold text-gray-900">Pedido #{order.id.slice(0, 8)}</h2>
+          <p className="text-xs text-gray-500 flex items-center gap-1.5 mt-1">
+            <Calendar size={14} className="shrink-0" />
+            <span>{formattedDate}</span>
+          </p>
+        </div>
+        <OrderStateTag state={order.state} />
       </div>
-      <div className="w-full flex justify-end">
+
+      {order.delivery_address && (
+        <p className="text-sm text-gray-600 flex items-center gap-1.5 min-w-0">
+          <MapPin size={15} className="shrink-0 text-gray-400" />
+          <span className="truncate">{order.delivery_address}</span>
+        </p>
+      )}
+
+      <div className="pt-3 border-t border-gray-100 flex justify-end">
         <button
-          className="bg-blue-600  text-white  px-2 py-1 rounded-sm text-sm cursor-pointer"
+          type="button"
+          className="inline-flex items-center justify-center gap-1 bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-sm font-medium cursor-pointer transition-colors w-full sm:w-auto"
           onClick={() => setSelectedOrder(order)}
         >
-          Ver detalles
+          <span>Ver detalles</span>
+          <ChevronRight size={16} />
         </button>
       </div>
     </article>

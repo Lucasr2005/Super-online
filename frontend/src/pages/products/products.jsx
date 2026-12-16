@@ -20,11 +20,11 @@ function Products() {
   useEffect(() => {
     if (urlCategory) {
       dispatch({ type: "@filters/setCategory", payload: { category: urlCategory } });
+      dispatch({ type: "@filters/setDisplay", payload: false });
     }
 
     const handleResize = () => {
       const isDesktop = window.innerWidth >= 1024;
-      document.body.style.overflow = isDesktop ? "auto" : displayFilters ? "hidden" : "auto";
       dispatch({ type: "@filters/setDisplay", payload: isDesktop });
     };
 
@@ -33,13 +33,6 @@ function Products() {
 
     return () => window.removeEventListener("resize", handleResize);
   }, [urlCategory, dispatch]);
-  useEffect(() => {
-    if (displayFilters && window.innerWidth < 1024) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "auto";
-    }
-  }, [displayFilters]);
 
   const filteredProducts = useMemo(() => {
     const productsByCategory = allProducts.filter(

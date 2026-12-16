@@ -14,7 +14,7 @@ export function Product({ id, name, price, discount_percentage = 0 }) {
   const cartProduct = useSelector((state) => {
     return state.cart.find((product) => product.id === id);
   });
-  const IMG_URL = import.meta.env.VITE_IMAGES_STORAGE + "/products/" + id + ".webp";
+  const IMG_URL = import.meta.env.VITE_IMAGES_STORAGE + "/products/" + id + "/img";
 
   const dispatch = useDispatch();
 

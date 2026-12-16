@@ -8,7 +8,8 @@ export function OrderProducts({ orderProducts, products }) {
       {orderProducts.map((orderProduct) => {
         const product = products.find((p) => p.id === orderProduct.product_id);
         const unitPrice = Number(orderProduct.unit_price ?? product?.price ?? 0);
-        const imgUrl = `${import.meta.env.VITE_IMAGES_STORAGE}/products/${orderProduct.product_id}.webp`;
+        const IMG_URL =
+          import.meta.env.VITE_IMAGES_STORAGE + "/products/" + orderProduct.product_id + "/img";
 
         return (
           <div
@@ -16,7 +17,7 @@ export function OrderProducts({ orderProducts, products }) {
             key={orderProduct.id}
           >
             <img
-              src={imgUrl}
+              src={IMG_URL}
               alt={product?.name || "Producto"}
               className="w-12 h-12 rounded-lg object-cover bg-gray-100 shrink-0"
             />

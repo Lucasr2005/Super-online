@@ -7,7 +7,7 @@ import { ProductPrice } from "../../../components/ProductPrice.jsx";
 export function Product({ id, name, price, discount_percentage = 0, quantity }) {
   const [displayRemove, setDisplayRemove] = useState(false);
 
-  const IMG_URL = import.meta.env.VITE_IMAGES_STORAGE + "/products/" + id + ".webp";
+  const IMG_URL = import.meta.env.VITE_IMAGES_STORAGE + "/products/" + id + "/img";
 
   return (
     <>

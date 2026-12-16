@@ -21,6 +21,9 @@ export function Orders() {
       document.body.style.overflow = "hidden";
     }
     getOrderProducts(selectedOrder.id).then((res) => setOrderProducts(res));
+    return () => {
+      document.body.style.overflow = "auto";
+    };
   }, [selectedOrder]);
 
   const handleClose = () => {
@@ -54,7 +57,7 @@ export function Orders() {
           <p className="text-gray-600 font-medium">Todavía no realizaste ningún pedido.</p>
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-5">
           {orders.map((order) => (
             <Order
               key={order.id}

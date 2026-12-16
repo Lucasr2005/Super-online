@@ -2,6 +2,7 @@ import { useMemo } from "react";
 import { DisplayCategory } from "./DisplayCategory";
 import { useDispatch } from "react-redux";
 import { OrderBy } from "./OrderBy.jsx";
+import { useEffect } from "react";
 
 const CATEGORIES = ["Sub-categoría", "Marca"];
 
@@ -16,6 +17,20 @@ export function FiltersMenu({ products }) {
 
     return { subCategories, brands };
   }, [products]);
+
+  useEffect(() => {
+    const isMobile = window.innerWidth < 1024;
+
+    if (isMobile) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "auto";
+    }
+
+    return () => {
+      document.body.style.overflow = "auto";
+    };
+  }, []);
 
   const dispatch = useDispatch();
   const setSubCategory = (category) => {
@@ -47,7 +62,7 @@ export function FiltersMenu({ products }) {
         />
       </div>
 
-      <div className="mt-auto px-4 py-3 border-t border-gray-200 bg-white flex items-center gap-3 lg:rounded-b-xl">
+      <div className="px-4 py-3 border-t border-gray-200 bg-white flex items-center gap-3 lg:rounded-b-xl sticky bottom-0 z-10 lg:static lg:z-auto">
         <button
           type="button"
           onClick={() => dispatch({ type: "@filters/clearFilters" })}

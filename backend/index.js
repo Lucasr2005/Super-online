@@ -6,6 +6,7 @@ import usersRouter from "./routes/users.routes.js"
 import ordersRouter from "./routes/orders.routes.js"
 import cookieParser from "cookie-parser"
 import categoriesRouter from "./routes/categories.routes.js"
+import cartRouter from "./routes/cart.routes.js"
 
 configDotenv({ quiet: true })
 const app = express()
@@ -26,6 +27,7 @@ app.use("/api", productsRouter)
 app.use("/api", usersRouter)
 app.use("/api", ordersRouter)
 app.use("/api", categoriesRouter)
+app.use("/api", cartRouter)
 
 const PORT = process.env.PORT;
 

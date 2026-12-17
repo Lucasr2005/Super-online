@@ -3,6 +3,7 @@ import { useDispatch } from "react-redux";
 import { useEffect } from "react";
 import { getProducts } from "./services/products.js";
 import { fetchProducts } from "./functions/fetch.products.js";
+import { fetchCart } from "./actions/cart.actions.js";
 import Home from "./pages/home/home.jsx";
 import Products from "./pages/products/products.jsx";
 import Cart from "./pages/cart/cart.jsx";
@@ -32,6 +33,9 @@ function WebRoutes() {
       .catch(() => {
         dispatch({ type: "@user/setInvalid" });
       });
+
+    // Cargar carrito desde el backend (usa cookie cart_id automáticamente)
+    fetchCart(dispatch);
   }, [dispatch]);
 
   return (

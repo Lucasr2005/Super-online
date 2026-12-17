@@ -1,4 +1,4 @@
-const getInitialState = () => {
+﻿const getInitialState = () => {
     try {
         const storedCart = localStorage.getItem("cart");
         return storedCart ? JSON.parse(storedCart) : [];
@@ -22,6 +22,37 @@ const updateStateAndStorage = (newState) => {
 export const cartReducer = (state = initialState, action) => {
 
     switch (action.type) {
+        case "@cart/setCart": {
+            return updateStateAndStorage(action.payload);
+        }
+        // Optimistic updates - se aplican inmediatamente al estado local
+        case "@cart/optimisticAdd": {
+            const { id, quantity } = action.payload;
+            const productInCart = state.find((p) => p.id === id);
+            let newState;
+            if (productInCart) {
+                newState = state.map((p) =>
+                    p.id === id
+                        ? { ...p, quantity: p.quantity + quantity }
+                        : p
+                );
+            } else {
+                newState = [...state, { id, quantity }];
+            }
+            return updateStateAndStorage(newState);
+        }
+        case "@cart/optimisticUpdate": {
+            const { id, quantity } = action.payload;
+            const newState = state.map((p) =>
+                p.id === id ? { ...p, quantity } : p
+            );
+            return updateStateAndStorage(newState);
+        }
+        case "@cart/optimisticRemove": {
+            const { id } = action.payload;
+            const newState = state.filter((p) => p.id !== id);
+            return updateStateAndStorage(newState);
+        }
         case "@cart/addProduct": {
             const productInCart = state.find((p) => p.id === action.payload.id);
             if (productInCart) {
@@ -59,7 +90,10 @@ export const cartReducer = (state = initialState, action) => {
             const newState = state.filter((p) => p.id !== action.payload.id);
             return updateStateAndStorage(newState);
         }
+        case "@cart/clearCart": {
+            return updateStateAndStorage([]);
+        }
         default:
             return state;
     }
-}
+};

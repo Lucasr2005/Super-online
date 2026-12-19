@@ -1,4 +1,4 @@
-import { Routes, Route, BrowserRouter } from "react-router-dom";
+import { Routes, Route, BrowserRouter, useLocation } from "react-router-dom";
 import { useDispatch } from "react-redux";
 import { useEffect } from "react";
 import { getProducts } from "./services/products.js";
@@ -17,6 +17,17 @@ import { Header } from "./components/layout/header.jsx";
 import { SideBar } from "./components/layout/sidebar.jsx";
 import { Orders } from "./pages/orders/Orders.jsx";
 import { Toaster } from "react-hot-toast";
+
+// Vuelve al scroll al tope cada vez que se abre una página nueva (cambio de ruta)
+function ScrollToTop() {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+
+  return null;
+}
 
 function WebRoutes() {
   const dispatch = useDispatch();
@@ -43,6 +54,7 @@ function WebRoutes() {
           duration: 3000,
         }}
       />
+      <ScrollToTop />
       <Header />
       <SideBar />
       <Routes>

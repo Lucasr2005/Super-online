@@ -3,36 +3,24 @@ import { Plus, Minus } from "lucide-react";
 import { toast } from "react-hot-toast";
 import { RemoveCartItem } from "./removeCartItem.jsx";
 import { useState } from "react";
-import { addToCart, updateCartItem, removeFromCart } from "../actions/cart.actions.js";
 
 export function DisplayQuantity({ quantity, id }) {
   const [displayRemove, setDisplayRemove] = useState(false);
   const dispatch = useDispatch();
-
-  const incrementQuantity = async (id) => {
+  const incrementQuantity = (id) => {
     if (quantity >= 10) {
       toast.error("No se puede agregar mas de 10 productos al carrito");
       return;
     }
-    try {
-      await addToCart(dispatch, id, 1);
-    } catch (error) {
-      toast.error("Error al actualizar el carrito");
-    }
+    dispatch({ type: "@cart/addProduct", payload: { id } });
   };
-
-  const decreaseQuantity = async (id) => {
+  const decreaseQuantity = (id) => {
     if (quantity === 1) {
       setDisplayRemove(true);
       return;
     }
-    try {
-      await updateCartItem(dispatch, id, quantity - 1);
-    } catch (error) {
-      toast.error("Error al actualizar el carrito");
-    }
+    dispatch({ type: "@cart/decreaseQuantity", payload: { id } });
   };
-
   return (
     <>
       {displayRemove && (

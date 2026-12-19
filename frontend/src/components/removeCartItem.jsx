@@ -1,17 +1,10 @@
 import { useDispatch } from "react-redux";
-import { toast } from "react-hot-toast";
-import { removeFromCart } from "../actions/cart.actions.js";
 
 export function RemoveCartItem({ productId, display }) {
   const dispatch = useDispatch();
-
-  const handleRemoveItem = async () => {
-    try {
-      await removeFromCart(dispatch, productId);
-      display(false);
-    } catch (error) {
-      toast.error("Error al eliminar el producto");
-    }
+  const handleRemoveItem = () => {
+    dispatch({ type: "@cart/removeProduct", payload: { id: productId } });
+    display(false);
   };
   return (
     <section

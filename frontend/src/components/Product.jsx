@@ -2,16 +2,11 @@ import { useDispatch, useSelector } from "react-redux";
 import { DisplayQuantity } from "./displayQuantity.jsx";
 import { ProductPrice } from "./ProductPrice.jsx";
 import toast from "react-hot-toast";
-import { addToCart } from "../actions/cart.actions.js";
 
-const addProduct = async (id, dispatch) => {
+const addProduct = (id, dispatch) => {
   if (id) {
-    try {
-      await addToCart(dispatch, id, 1);
-      toast.success("Producto agregado al carrito");
-    } catch (error) {
-      toast.error("Error al agregar al carrito");
-    }
+    dispatch({ type: "@cart/addProduct", payload: { id } });
+    toast.success("Producto agregado al carrito");
   }
 };
 

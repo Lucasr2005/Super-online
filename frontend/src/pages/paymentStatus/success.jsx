@@ -2,7 +2,6 @@ import { useEffect } from "react";
 import { Link, useSearchParams, useNavigate } from "react-router-dom";
 import { useDispatch } from "react-redux";
 import successImg from "../../assets/images/success.png";
-import { clearCart } from "../../actions/cart.actions.js";
 
 export function Success() {
   const [searchParams] = useSearchParams();
@@ -18,7 +17,8 @@ export function Success() {
       return;
     }
 
-    clearCart(dispatch);
+    localStorage.removeItem("cart");
+    dispatch({ type: "@cart/clearCart" });
   }, [paymentId, status, dispatch, navigate]);
 
   return (

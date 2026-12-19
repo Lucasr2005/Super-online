@@ -1,4 +1,4 @@
-﻿export function logout(req, res) {
+export function logout(req, res) {
     const auth_token = req.cookies.auth_token;
     if (!auth_token) {
         return res.status(401).json({ message: "No se encontró token" });

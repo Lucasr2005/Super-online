@@ -17,13 +17,16 @@ export async function getShippingPrice(address) {
     }
 }
 
-export async function createMPOrder(cart, shippingPrice, orderId) {
+export async function createMPOrder(shippingPrice, orderId) {
     try {
-        const response = await axios.post(URL_BASE + "/mercadoPago", { cart, shippingPrice, orderId }, { withCredentials: true });
+        const response = await axios.post(URL_BASE + "/mercadoPago", { shippingPrice, orderId }, { withCredentials: true });
         return response.data;
     } catch (error) {
         console.error(error);
-        const errorMessage = error.response?.data?.message
+        const errorMessage =
+            typeof error.response?.data === "string"
+                ? error.response.data
+                : error.response?.data?.message || "Ocurrió un error al crear la orden.";
         throw new Error(errorMessage);
     }
 }

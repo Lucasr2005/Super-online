@@ -2,14 +2,16 @@ import { Summary } from "../../components/Summary.jsx";
 import { Products } from "./components/products.jsx";
 import { MercadoPagoPayment } from "./components/mercadoPago/MercadoPagoPayment.jsx";
 import { MapPin, Lock } from "lucide-react";
-import { getOrder } from "../../services/orders.js";
+import { getOrder, getOrderProducts } from "../../services/orders.js";
 import { useEffect, useState } from "react";
 
 function Checkout() {
   const orderId = new URLSearchParams(window.location.search).get("orderId");
   const [order, setOrder] = useState(null);
+  const [orderProducts, setOrderProducts] = useState([]);
   useEffect(() => {
     getOrder(orderId).then((res) => setOrder(res));
+    getOrderProducts(orderId).then((res) => setOrderProducts(res));
   }, [orderId]);
 
   return (
@@ -37,7 +39,7 @@ function Checkout() {
               </span>
             </div>
 
-            <Products />
+            <Products orderProducts={orderProducts} />
 
             <hr className="border-gray-100" />
 
@@ -48,6 +50,7 @@ function Checkout() {
             <MercadoPagoPayment
               orderId={orderId}
               shippingPrice={order.shipping_price}
+              orderProducts={orderProducts}
             />
             <p className="text-xs text-gray-400 flex items-center justify-center gap-1.5 mt-3">
               <Lock size={12} />

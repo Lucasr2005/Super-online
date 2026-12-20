@@ -1,4 +1,3 @@
-import { useSelector } from "react-redux";
 import { initMercadoPago, Wallet } from "@mercadopago/sdk-react";
 import { useMercadoPagoPreference } from "./useMercadoPagoPreference.js";
 import { useNavigate } from "react-router-dom";
@@ -6,15 +5,14 @@ import { useEffect } from "react";
 
 initMercadoPago(import.meta.env.VITE_MERCADO_PAGO_PUBLIC_KEY, { locale: "es-AR" });
 
-export function MercadoPagoPayment({ orderId, shippingPrice }) {
+export function MercadoPagoPayment({ orderId, shippingPrice, orderProducts }) {
   const navigate = useNavigate();
   useEffect(() => {
     if (!orderId) return navigate("/carrito");
   }, [orderId]);
-  const cart = useSelector((state) => state.cart);
 
   const { preferenceId, error, isLoading } = useMercadoPagoPreference({
-    cart,
+    orderProducts,
     shippingPrice,
     orderId,
   });

@@ -27,9 +27,9 @@ const getDistanceInMeters = async (STORE_COORDINATES, destinationCoordinates) =>
 
 const STORE_COORDINATES = [-58.6082141, -34.5624953];
 const FUEL_CONSUMPTION_PER_METER = 0.0001;
-const FUEL_PRICE = 1;
+const FUEL_PRICE = 2000;
 const ROUND_TRIP_MULTIPLIER = 2;
-const MINIMUM_FEE = 5;
+const MINIMUM_FEE = 5000;
 
 export async function getShippingPrice(req, res) {
     const { address } = req.body;

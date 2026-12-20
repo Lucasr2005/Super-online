@@ -1,9 +1,48 @@
 import { MercadoPagoConfig, Payment } from 'mercadopago';
 import pool from "../../../database/db.connection.js";
+import crypto from 'crypto';
 
+function verifyMPSignature(req, accessToken) {
+    const signature = req.headers['x-signature'];
+    if (!signature) {
+        return { valid: false, error: 'Missing x-signature header' };
+    }
+
+    const parts = signature.split(',');
+    let ts, v1;
+    for (const part of parts) {
+        const [key, ...valueParts] = part.split('=');
+        const value = valueParts.join('=');
+        if (key === 'ts') ts = value;
+        if (key === 'v1') v1 = value;
+    }
+
+    if (!ts || !v1) {
+        return { valid: false, error: 'Invalid x-signature format' };
+    }
+
+    const now = Math.floor(Date.now() / 1000);
+    const timestamp = parseInt(ts, 10);
+    if (isNaN(timestamp) || now - timestamp > 300) {
+        return { valid: false, error: 'Timestamp too old' };
+    }
+
+    const payload = `${timestamp}.${req.rawBody || ''}`;
+    const expected = crypto.createHmac('sha256', accessToken).update(payload).digest('hex');
+
+    const valid = crypto.timingSafeEqual(Buffer.from(expected), Buffer.from(v1));
+    return { valid, error: valid ? null : 'Invalid signature' };
+}
 
 export async function receiveWebhook(req, res) {
     const { body } = req;
+
+    const signatureCheck = verifyMPSignature(req, process.env.MP_ACCESS_TOKEN);
+    if (!signatureCheck.valid) {
+        console.error('Webhook signature verification failed:', signatureCheck.error);
+        return res.status(401).json({ message: 'No autorizado: firma no válida' });
+    }
+
     if (body.type === "payment") {
         const paymentId = body.data.id;
 

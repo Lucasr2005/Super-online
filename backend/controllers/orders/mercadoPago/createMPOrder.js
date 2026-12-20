@@ -49,6 +49,7 @@ export async function createMPOrder(req, res) {
         const resultMP = await preference.create({
             body: {
                 items,
+                notification_url: process.env.MP_NOTIFICATION_URL,
                 back_urls: {
                     success: process.env.MP_SUCCESS,
                     failure: process.env.MP_FAILURE,

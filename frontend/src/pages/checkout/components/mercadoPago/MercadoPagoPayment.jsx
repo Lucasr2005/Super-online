@@ -6,18 +6,16 @@ import { useEffect } from "react";
 
 initMercadoPago(import.meta.env.VITE_MERCADO_PAGO_PUBLIC_KEY, { locale: "es-AR" });
 
-export function MercadoPagoPayment({ orderId }) {
+export function MercadoPagoPayment({ orderId, shippingPrice }) {
   const navigate = useNavigate();
   useEffect(() => {
     if (!orderId) return navigate("/carrito");
   }, [orderId]);
   const cart = useSelector((state) => state.cart);
-  const { shippingPrice, address, isAddressSet } = useSelector((state) => state.delivery);
 
   const { preferenceId, error, isLoading } = useMercadoPagoPreference({
     cart,
     shippingPrice,
-    isAddressSet,
     orderId,
   });
 

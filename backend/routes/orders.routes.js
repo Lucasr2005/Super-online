@@ -1,5 +1,6 @@
 import express from "express"
 import { createMPOrder } from "../controllers/orders/mercadoPago/createMPOrder.js"
+import { processMPPayment } from "../controllers/orders/mercadoPago/processMPPayment.js"
 import { createOrder } from "../controllers/orders/createOrderInDB.js"
 import { getShippingPrice } from "../controllers/orders/ShippingPrice.js"
 import { receiveWebhook } from "../controllers/orders/mercadoPago/notificationWebHook.js"
@@ -20,6 +21,8 @@ router.post("/createOrder", createOrder)
 router.post("/shippingPrice", getShippingPrice)
 
 router.post("/mercadoPago", createMPOrder)
+
+router.post("/mercadoPago/payment", processMPPayment)
 
 router.post("/mercadoPago/checkout", receiveWebhook);
 

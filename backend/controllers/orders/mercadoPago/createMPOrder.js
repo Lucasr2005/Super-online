@@ -1,47 +1,52 @@
 import { MercadoPagoConfig, Preference } from 'mercadopago';
 import pool from "../../../database/db.connection.js";
-import { getDiscountDetails } from '../price.js';
-
-const setItems = (products, cart, shippingPrice) => {
-    const items = products.map((item) => {
-        const { discountedPrice } = getDiscountDetails(
-            item.price,
-            item.discount_percentage,
-        );
-
-        return {
-            title: item.name,
-            quantity: cart.get(item.id),
-            unit_price: Number(discountedPrice),
-            currency_id: "ARS",
-        };
-    });
-
-    items.push({
-        title: "Envio",
-        quantity: 1,
-        unit_price: Number(shippingPrice),
-        currency_id: "ARS",
-    });
-
-    return items;
-};
 
 export async function createMPOrder(req, res) {
-    const { cart, shippingPrice, orderId } = req.body;
-    if (!cart || !Array.isArray(cart) || cart.length === 0 || !shippingPrice || !orderId) {
-        return res.status(400).json({ message: "El carrito está vacío, no es válido o falta el ID de la orden." });
+    const { shippingPrice, orderId } = req.body;
+    if (!shippingPrice || !orderId) {
+        return res.status(400).json({ message: "Faltan datos requeridos: precio de envío o ID de la orden." });
     }
-    const ids = cart.map(item => item.id);
+
+    // Evitar crear una preference si la orden ya tiene un estado final
+    const orderStateResult = await pool.query("SELECT state FROM orders WHERE id = $1", [orderId]);
+    if (orderStateResult.rows.length === 0) {
+        return res.status(404).json({ message: "Orden no encontrada" });
+    }
+    const orderState = orderStateResult.rows[0].state;
+    const finalStates = ["approved", "rejected"];
+    if (finalStates.includes(orderState)) {
+        return res.status(400).json({ message: "La orden ya tiene un estado final y no se puede volver a pagar." });
+    }
+
     try {
-        const result = await pool.query("SELECT * FROM products WHERE id = ANY($1)", [ids])
-        if (result.rows.length === 0) {
-            return res.status(404).json({ message: "No se han encontrado los productos" })
+        // Obtener productos y cantidades REALES de la orden guardada en la DB
+        // (no confiar en el carrito del frontend, que puede ser manipulado)
+        const orderProductsResult = await pool.query(
+            `SELECT op.product_id, p.name, op.quantity, op.unit_price 
+             FROM order_products op 
+             JOIN products p ON p.id = op.product_id 
+             WHERE op.order_id = $1`,
+            [orderId]
+        );
+
+        if (orderProductsResult.rows.length === 0) {
+            return res.status(404).json({ message: "No se encontraron productos para esta orden" });
         }
 
-        const products = result.rows
-        const cartMap = new Map(cart.map(p => [p.id, p.quantity]));
-        const items = setItems(products, cartMap, shippingPrice);
+        const items = orderProductsResult.rows.map((op) => ({
+            title: op.name,
+            quantity: op.quantity,
+            unit_price: Number(op.unit_price),
+            currency_id: "ARS",
+        }));
+
+        // Agregar costo de envío
+        items.push({
+            title: "Envío",
+            quantity: 1,
+            unit_price: Number(shippingPrice),
+            currency_id: "ARS",
+        });
 
         const client = new MercadoPagoConfig({ accessToken: process.env.MP_ACCESS_TOKEN });
         const preference = new Preference(client);
@@ -49,6 +54,7 @@ export async function createMPOrder(req, res) {
         const resultMP = await preference.create({
             body: {
                 items,
+                notification_url: process.env.MP_NOTIFICATION_URL,
                 back_urls: {
                     success: process.env.MP_SUCCESS,
                     failure: process.env.MP_FAILURE,

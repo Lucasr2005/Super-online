@@ -31,6 +31,24 @@ export async function createMPOrder(shippingPrice, orderId) {
     }
 }
 
+export async function processMPPayment(orderId, formData) {
+    try {
+        const response = await axios.post(
+            URL_BASE + "/mercadoPago/payment",
+            { orderId, formData },
+            { withCredentials: true }
+        );
+        return response.data;
+    } catch (error) {
+        console.error(error);
+        const errorMessage =
+            typeof error.response?.data === "string"
+                ? error.response.data
+                : error.response?.data?.message || "Ocurrió un error al procesar el pago.";
+        throw new Error(errorMessage);
+    }
+}
+
 export async function createOrder(cart, shippingPrice, address) {
     const completeAddress = {
         ...address,

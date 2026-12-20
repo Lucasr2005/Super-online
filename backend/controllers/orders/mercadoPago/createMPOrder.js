@@ -32,6 +32,17 @@ export async function createMPOrder(req, res) {
     if (!cart || !Array.isArray(cart) || cart.length === 0 || !shippingPrice || !orderId) {
         return res.status(400).json({ message: "El carrito está vacío, no es válido o falta el ID de la orden." });
     }
+
+    const orderStateResult = await pool.query("SELECT state FROM orders WHERE id = $1", [orderId]);
+    if (orderStateResult.rows.length === 0) {
+        return res.status(404).json({ message: "Orden no encontrada" });
+    }
+    const orderState = orderStateResult.rows[0].state;
+    const finalState = "approved"
+    if (finalState == orderState) {
+        return res.status(400).json({ message: "La orden ya fue pagada." });
+    }
+
     const ids = cart.map(item => item.id);
     try {
         const result = await pool.query("SELECT * FROM products WHERE id = ANY($1)", [ids])

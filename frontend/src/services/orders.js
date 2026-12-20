@@ -23,7 +23,8 @@ export async function createMPOrder(cart, shippingPrice, orderId) {
         return response.data;
     } catch (error) {
         console.error(error);
-        throw new Error(error.response?.data || "Ocurrió un error al crear la orden.");
+        const errorMessage = error.response?.data?.message
+        throw new Error(errorMessage);
     }
 }
 

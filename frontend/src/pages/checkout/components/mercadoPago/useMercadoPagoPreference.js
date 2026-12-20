@@ -22,7 +22,8 @@ export function useMercadoPagoPreference({ cart, shippingPrice, orderId }) {
                 })
                 .catch((err) => {
                     console.error("Error creating Mercado Pago preference:", err);
-                    setError(err);
+                    const message = err.message;
+                    setError(new Error(message));
                 })
                 .finally(() => {
                     setIsLoading(false);

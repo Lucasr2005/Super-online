@@ -57,6 +57,22 @@ export async function receiveWebhook(req, res) {
             const orderId = paymentDetails.external_reference;
             const status = paymentDetails.status;
 
+            const existingOrder = await pool.query(
+                "SELECT state FROM orders WHERE id = $1",
+                [orderId]
+            );
+
+            if (existingOrder.rows.length === 0) {
+                return res.status(404).json({ message: "Orden no encontrada" });
+            }
+
+            const currentState = existingOrder.rows[0].state;
+            const finalState = "approved"
+
+            if (finalState == currentState) {
+                return res.status(200).json({ message: "La orden ya tiene un estado final." });
+            }
+
             if (status === "approved") {
                 const approved = await pool.query("UPDATE orders SET state = $1 WHERE id = $2", [status, orderId]);
                 if (approved) {

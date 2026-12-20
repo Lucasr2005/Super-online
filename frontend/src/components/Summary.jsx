@@ -1,6 +1,6 @@
 import { useSelector } from "react-redux";
 import { formatPrice, getDiscountDetails } from "../functions/price.js";
-export function Summary() {
+export function Summary({ shippingPrice }) {
   const cart = useSelector((state) => state.cart);
   const products = useSelector((state) => state.products);
 
@@ -13,7 +13,6 @@ export function Summary() {
     );
     return total + formatPrice(discountedPrice) * cartItem.quantity;
   }, 0);
-  const { shippingPrice } = useSelector((state) => state.delivery);
 
   return (
     <section className="flex flex-col gap-2 text-sm text-gray-800 ">

@@ -1,13 +1,13 @@
 import { useEffect, useState } from "react";
 import { createMPOrder } from "../../../../services/orders.js";
 
-export function useMercadoPagoPreference({ cart, shippingPrice, isAddressSet, orderId }) {
+export function useMercadoPagoPreference({ cart, shippingPrice, orderId }) {
     const [preferenceId, setPreferenceId] = useState(null);
     const [error, setError] = useState(null);
     const [isLoading, setIsLoading] = useState(false);
 
     useEffect(() => {
-        if (isAddressSet && cart.length > 0 && shippingPrice > 0) {
+        if (cart.length > 0 && shippingPrice > 0) {
             setIsLoading(true);
             setError(null);
             setPreferenceId(null);
@@ -30,7 +30,7 @@ export function useMercadoPagoPreference({ cart, shippingPrice, isAddressSet, or
         } else {
             setPreferenceId(null);
         }
-    }, [cart, shippingPrice, isAddressSet]);
+    }, [cart, shippingPrice]);
 
     return { preferenceId, error, isLoading };
 }
